@@ -3,16 +3,16 @@
 # Drop source files into ./input/ and run `grail index <project>`.
 
 project_name: normativa-utfsm
-root_dir: C:\Users\andre\OneDrive - Universidad Técnica Federico Santa María\Escritorio\GRAIL
+root_dir: .
 mode: knowledge_base
 
 llm:
-  endpoint: openai
-  model: gpt-4o-mini
+  endpoint: ollama
+  model:  qwen2.5:3b
 
 embeddings:
-  endpoint: deepinfra
-  model: intfloat/multilingual-e5-large
+  endpoint: ollama
+  model: bge-m3
 
 indexing:
   entity_types:
@@ -22,6 +22,9 @@ indexing:
     - event
     - concept
 
+vectorstore:
+  backend: lancedb
+  
 storage:
   backend: local
-  root: C:\Users\andre\OneDrive - Universidad Técnica Federico Santa María\Escritorio\GRAIL
+  root: .
